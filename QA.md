@@ -1,6 +1,10 @@
 # Quality assurance
 
-## Current status: 0.2.6 stable (25 November 2026)
+## Current status: 0.2.7 tooltip fix (2 December 2026)
+
+The reported secret unit-token error was reproduced by a failing regression against 0.2.6. Input guards now prevent secret tokens from reaching UnitExists or tooltip lookup. All offline regressions pass, including 3,020 restricted tooltip callbacks and ordinary tooltip behavior. The fix still requires real-client confirmation.
+
+## Previous status: 0.2.6 stable (25 November 2026)
 
 Promoted from 0.2.6 Beta at the project owner’s request following positive in-game feedback. Runtime functionality is unchanged; version labels and documentation are updated. Offline Lua 5.1 regressions pass. Full tracker and persistence coverage remains unverified.
 

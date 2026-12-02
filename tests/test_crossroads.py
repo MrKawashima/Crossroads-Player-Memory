@@ -353,3 +353,42 @@ w.notes.scripts.OnCursorChanged(w.notes,0,0,1,16); assert(w.noteScroll:GetVertic
 w.notes.scripts.OnMouseDown(w.notes,'LeftButton'); w.notes.scripts.OnHide(w.notes); assert(not w.notes.focused)
 ''')
 print('PASS: note editor input enabled, click-to-focus including blank area, typing, refresh retention, save, draft switching, multiline text, Escape, hide and cursor scrolling.')
+
+lua.execute(r'''
+local originalExists = UnitExists
+local calls = 0
+UnitExists = function(unit)
+ calls = calls + 1
+ assert(not issecretvalue(unit), 'secret unit reached UnitExists')
+ return originalExists(unit)
+end
+assert(CR:PlayerName(SECRET)==nil)
+assert(CR:PlayerName(nil)==nil and CR:PlayerName(false)==nil)
+assert(CR:PlayerName({})==nil and CR:PlayerName(42)==nil and CR:PlayerName('')==nil)
+assert(calls==0)
+local callback
+Enum={TooltipDataType={Unit=1}}
+TooltipDataProcessor={AddTooltipPostCall=function(_,fn) callback=fn end}
+CR:InstallTooltip()
+local lines={}
+local tip={GetUnit=function() return SECRET,SECRET end,
+ AddLine=function(_,text) lines[#lines+1]=text end}
+CR.db.options.tooltips=true
+for i=1,3020 do callback(tip) end
+assert(calls==0 and #lines==0)
+tip.GetUnit=function() return nil,nil end
+callback(tip); assert(calls==0 and #lines==0)
+CR:Person('Alice Oak')
+tip.GetUnit=function() return SECRET,'party1' end
+callback(tip); assert(calls==1 and #lines>=1)
+CR.db.options.tooltips=false
+tip.GetUnit=function() error('disabled tooltip accessed') end
+callback(tip)
+CR.db.options.tooltips=true
+UnitExists=originalExists
+local secretCheck=issecretvalue
+issecretvalue=nil
+assert(CR:PlayerName('party1')=='Alice Oak')
+issecretvalue=secretCheck
+''')
+print('PASS: secret and invalid unit inputs never reach UnitExists; 3020 secret tooltip callbacks; normal tooltips and disabled setting; clients without secret API.')

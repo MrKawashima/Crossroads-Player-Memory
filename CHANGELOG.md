@@ -1,3 +1,15 @@
+# Crossroads: Player Memory 0.2.7
+
+Fixes repeated tooltip errors when the client supplies a secret unit token to Crossroads. The reported error occurred in 0.2.5 Alpha and the affected code was also present in 0.2.6.
+
+Secret, missing and invalid unit tokens are now rejected before unit API calls. Restricted tooltips are skipped; ordinary player tooltips remain available. No profiles, notes, history or settings are migrated or removed.
+
+Validation: the regression test failed against 0.2.6 and passes with this fix. Coverage includes 3,020 repeated secret-token tooltip callbacks, normal player tooltips, disabled tooltips, invalid inputs and clients without the secret-value API. All existing offline Lua 5.1 regressions pass. The fix has not yet been verified in the real client.
+
+Replace the CrossroadsPlayerMemory addon folder and retain its SavedVariables. Targets WoW Forever 1.60.1 / Interface 16001. PvP attribution remains experimental, and trade attempts do not prove completed transfers.
+
+---
+
 # Crossroads: Player Memory 0.2.6
 
 First stable release for World of Warcraft: Forever 1.60.1 / Interface 16001, following positive feedback from real gameplay with 0.2.6 Beta.

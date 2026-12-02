@@ -433,7 +433,7 @@ function CR:InstallTooltip()
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Unit, function(tooltip)
         if not CR.db or not CR.db.options.tooltips or not tooltip.GetUnit then return end
         local _, unit = tooltip:GetUnit()
-        if not unit then return end
+        if not CR:Plain(unit) or type(unit) ~= "string" or unit == "" then return end
         local p = CR:Find(CR:PlayerName(unit))
         if not p then return end
         local s = p.stats

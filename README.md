@@ -4,7 +4,7 @@
 
 **Remember the people. Relive the adventures.**
 
-A local player-history journal for **World of Warcraft: Forever**, by **MrKawashima**. Version **0.2.6**, targeting **Interface 16001 / Forever 1.60.1**.
+A local player-history journal for **World of Warcraft: Forever**, by **MrKawashima**. Version **0.2.7**, targeting **Interface 16001 / Forever 1.60.1**.
 
 > **Stable release — positive real-client feedback.** The project owner reports that the addon works well in WoW Forever. Offline Lua 5.1 regressions pass. This does not constitute exhaustive verification of every tracker, client configuration or persistence edge case. Treat records as incomplete observations, not authoritative evidence about other players.
 
@@ -22,7 +22,7 @@ A local player-history journal for **World of Warcraft: Forever**, by **MrKawash
 
 ## Installation
 
-1. Download **Crossroads-Player-Memory-Forever-0.2.6.zip** from Releases.
+1. Download **Crossroads-Player-Memory-Forever-0.2.7.zip** from Releases.
 2. Extract the **CrossroadsPlayerMemory** folder into your Forever client's **Interface/AddOns** directory, usually `World of Warcraft/_forever_/Interface/AddOns`.
 3. Check that `Interface/AddOns/CrossroadsPlayerMemory/CrossroadsPlayerMemory.toc` exists.
 4. Enable **Crossroads: Player Memory** in the AddOns list.

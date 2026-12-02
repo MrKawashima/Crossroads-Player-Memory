@@ -2,7 +2,7 @@
 
 - Title: Crossroads: Player Memory
 - Owner: MrKawashima
-- Version/tag: 0.2.6 / v0.2.6
+- Version/tag: 0.2.7 / v0.2.7
 - GitHub: https://github.com/MrKawashima/Crossroads-Player-Memory
 - GitHub release type: stable release
 - CurseForge file type: Release

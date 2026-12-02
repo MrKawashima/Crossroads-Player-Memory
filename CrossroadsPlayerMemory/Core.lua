@@ -1,6 +1,6 @@
 local addonName, CR = ...
 _G.CrossroadsPlayerMemoryLocal = CR
-CR.version = "0.2.6"
+CR.version = "0.2.7"
 CR.settingsDefaults = {
     groups = true, quests = true, instances = true, pvp = true,
     loot = true, trades = true, social = true, sight = false,
@@ -62,6 +62,9 @@ function CR:Zone()
 end
 
 function CR:PlayerName(unit)
+    -- Tooltip callbacks may supply a secret unit token. Reject it before any
+    -- comparison or unit API call; checking API return values alone is too late.
+    if not self:Plain(unit) or type(unit) ~= "string" or unit == "" then return nil end
     local exists = UnitExists and UnitExists(unit)
     if not self:Plain(exists) or not exists then return nil end
     local player = UnitIsPlayer and UnitIsPlayer(unit)
